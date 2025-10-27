@@ -1,0 +1,25 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1 # Asegura que el script se ejecute en su propio directorio
+
+# --- Limpieza Especifica de Directorios de Tiempo ---
+echo " Limpiando directorios de tiempo (incluyendo '0', pero no '0.orig')..."
+# Este comando busca directorios cuyos nombres son solo numeros y puntos, y los borra.
+find . -maxdepth 1 -type d -regex '\./[0-9.]+' -exec rm -rf {} +
+
+# --- Limpieza Estandar y Personalizada ---
+echo " Limpiando la malla (constant/polyMesh)..."
+rm -rf constant/polyMesh
+
+echo " Limpiando directorios de procesadores (si se uso ejecucion en paralelo)..."
+rm -rf processor*
+
+echo " Limpiando la carpeta de post-procesado..."
+rm -rf postProcessing
+
+echo " Limpiando archivos de log (.log, log)..."
+rm -f log log.*
+
+echo " Limpiando imagenes (.png, .jpg)..."
+rm -f *.png *.jpg
+
+echo " Limpieza completada."

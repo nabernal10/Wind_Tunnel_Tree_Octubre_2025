@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default          steadyState;
+}
+
+gradSchemes
+{
+    default          cellLimited Gauss linear 1.0; // CAMBIO CLAVE: Robusto contra divergencia lenta
+}
+
+divSchemes
+{
+    default          none;
+    
+    div(phi,U)       bounded Gauss upwind; // CAMBIO: Usamos 'bounded' para máxima estabilidad inicial
+    div(phi,h)       Gauss upwind;
+    div(phi,specHum) Gauss upwind;
+    div(phi,k)       Gauss upwind;
+    div(phi,epsilon) Gauss upwind;
+    div(phi,R)       Gauss upwind;
+    div(R)           Gauss linear;
+    div(phi,T)       Gauss upwind;
+    div(Ji,Ii_h)     Gauss linearUpwind grad(U);
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+    div((nuEff*dev2(T(grad(U)))))       Gauss linear;
+}
+
+laplacianSchemes
+{
+    default          Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default          linear;
+}
+
+snGradSchemes
+{
+    default          corrected;
+}
+
+// ************************************************************************* //
